@@ -1,26 +1,54 @@
-@import "tailwindcss";
+/* 1️⃣ IMPORT FONTS FIRST */
+@import url("https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=Source+Serif+Pro:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap");
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* 2️⃣ Tailwind directives next */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* 3️⃣ Base layer */
+@layer base {
+  html {
+    scroll-behavior: smooth;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #ffffff; /* fallback for bg-white */
+    color: #0f172a; /* your newspaper color */
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+      "Helvetica Neue", Arial;
+  }
+
+  :root.dark body,
+  .dark body {
+    background-color: #000000; /* dark mode bg-black */
+    color: #f3f4f6; /* roughly gray-100 */
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Libre Baskerville", serif;
+    letter-spacing: -0.01em; /* tracking-tight equivalent */
+    margin: 0;
+  }
+
+  p,
+  li,
+  blockquote {
+    font-family: "Source Serif Pro", serif;
+    line-height: 1.75; /* leading-relaxed */
+    font-size: 1.125rem; /* text-lg */
+  }
+
+  @media (min-width: 768px) {
+    p,
+    li,
+    blockquote {
+      font-size: 1.25rem; /* md:text-xl */
+    }
+  }
 }
