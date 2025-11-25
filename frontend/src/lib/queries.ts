@@ -16,10 +16,6 @@ export const GET_POSTS = `
           node {
             sourceUrl
             altText
-            mediaDetails {
-              width
-              height
-            }
           }
         }
         author {
